@@ -94,6 +94,23 @@
       box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent), 0 0 38px rgba(129,140,248,.45);
     }
     .act-btn:active { transform: scale(.97); }
+    .act-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    .act-top .act-pill { margin-bottom: 0; }
+    .act-qr {
+      flex: none; display: block; width: 96px; height: 96px;
+      border-radius: 12px; overflow: hidden; background: #fff;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .act-qr:hover, .act-qr:focus-visible {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 1px var(--accent), 0 0 18px var(--accent);
+    }
+    .act-qr img { display: block; width: 100%; height: 100%; }
     .act-card.upcoming { opacity: .85; }
     .act-status {
       font-size: .72rem; font-weight: 700; color: var(--text-muted);
@@ -144,7 +161,10 @@
 
       col.innerHTML = `
         <div class="glass-card act-card ${live ? '' : 'upcoming'}">
-          <span class="act-pill">Activity ${a.no}</span>
+          <div class="act-top">
+            <span class="act-pill">Activity ${a.no}</span>
+            ${live ? `<a class="act-qr" href="${live}" target="_blank" rel="noopener" title="Scan or click to open Activity ${a.no}"><img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=10&color=000000&bgcolor=FFFFFF&data=${encodeURIComponent(live)}" onerror="this.onerror=null;this.src='qr/${a.folder}.svg'" alt="QR code for Activity ${a.no}" width="96" height="96"></a>` : ''}
+          </div>
           <h3 class="project-grid-title" style="font-size:1.25rem"></h3>
           <p class="project-grid-desc"></p>
           <div class="act-preview ${live ? 'live' : ''}">${live ? '' : '<i class="bi bi-cone-striped"></i>'}</div>
