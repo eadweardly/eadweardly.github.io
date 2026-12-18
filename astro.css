@@ -46,7 +46,8 @@
 
 @media (max-width: 991.98px) { .hero-orbit { display: none; } }
 
-.site-footer { position: relative; overflow: hidden; padding-top: 2.6rem; }
+.main-content { overflow-x: clip; }
+.site-footer { position: relative; overflow: hidden; padding-top: 2.6rem; padding-bottom: 2.6rem; }
 .site-footer p { position: relative; z-index: 1; }
 .footer-flight {
   position: absolute; top: .45rem; left: 0; opacity: 0; pointer-events: none;
@@ -65,4 +66,16 @@
   65%  { transform: translate(calc(100vw + 40px), 4px); opacity: 1; }
   66%  { opacity: 0; }
   100% { transform: translate(-140px, 2px); opacity: 0; }
+}
+
+.footer-flight-back { top: auto; bottom: .45rem; animation: rocketFlyBack 10s linear infinite 5s; }
+.footer-flight-back i { transform: rotate(-135deg); }
+.footer-flight-back::before { right: auto; left: 100%; background: linear-gradient(270deg, transparent, rgba(251,146,60,.85)); }
+@keyframes rocketFlyBack {
+  0%   { transform: translate(calc(100vw + 140px), -2px); opacity: 0; }
+  6%   { opacity: 1; }
+  35%  { transform: translate(65vw, 4px); }
+  65%  { transform: translate(-60px, -4px); opacity: 1; }
+  66%  { opacity: 0; }
+  100% { transform: translate(calc(100vw + 140px), -2px); opacity: 0; }
 }
