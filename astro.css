@@ -45,3 +45,24 @@
 .back-to-top:hover i { transform: rotate(-45deg) translate(2px,-2px); }
 
 @media (max-width: 991.98px) { .hero-orbit { display: none; } }
+
+.site-footer { position: relative; overflow: hidden; padding-top: 2.6rem; }
+.site-footer p { position: relative; z-index: 1; }
+.footer-flight {
+  position: absolute; top: .45rem; left: 0; opacity: 0; pointer-events: none;
+  animation: rocketFly 10s linear infinite;
+}
+.footer-flight i { display: block; font-size: 1.25rem; color: var(--accent2); transform: rotate(45deg); }
+.footer-flight::before {
+  content: ''; position: absolute; right: 100%; top: 50%; width: 90px; height: 2px; margin-top: -1px;
+  background: linear-gradient(90deg, transparent, rgba(251,146,60,.85));
+  border-radius: 2px;
+}
+@keyframes rocketFly {
+  0%   { transform: translate(-140px, 2px); opacity: 0; }
+  6%   { opacity: 1; }
+  35%  { transform: translate(35vw, -4px); }
+  65%  { transform: translate(calc(100vw + 40px), 4px); opacity: 1; }
+  66%  { opacity: 0; }
+  100% { transform: translate(-140px, 2px); opacity: 0; }
+}
