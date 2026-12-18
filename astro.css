@@ -47,8 +47,8 @@
 @media (max-width: 991.98px) { .hero-orbit { display: none; } }
 
 .main-content { overflow-x: clip; }
-.site-footer { position: relative; overflow: hidden; padding-top: 2.6rem; padding-bottom: 2.6rem; }
-.site-footer p { position: relative; z-index: 1; }
+.site-footer { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 6.5rem; padding: 0 1.5rem; text-align: center; }
+.site-footer p { position: relative; z-index: 1; margin: 0; text-align: center; }
 .footer-flight {
   position: absolute; top: .45rem; left: 0; opacity: 0; pointer-events: none;
   animation: rocketFly 10s linear infinite;
