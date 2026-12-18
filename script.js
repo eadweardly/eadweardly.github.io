@@ -225,7 +225,7 @@ if (finePointer && (dot || ring)) {
   document.addEventListener('mouseenter', () => { if (dot) dot.style.opacity = '1'; if (ring) ring.style.opacity = '0.6'; });
 }
 
-const sparkColors = ['#6a5acd','#818cf8','#a78bfa','#ec4899','#f97316','#fff'];
+const sparkColors = ['#fde68a','#fff','#c4b5fd','#93c5fd','#f9a8d4','#818cf8'];
 document.addEventListener('click', e => {
   for (let i = 0; i < 10; i++) {
     const s = document.createElement('div');
